@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume Builder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .progress-bar {
+            grid-column: 1 / -1;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .form-section, .preview-section {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-section h2, .preview-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        input:hover, textarea:hover, select:hover {
+            border-color: #764ba2;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .dynamic-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .dynamic-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 16px;
+            font-size: 12px;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .resume-preview {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .resume-preview h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .resume-preview h3:first-of-type {
+            margin-top: 0;
+        }
+
+        .resume-header {
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .resume-name {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .resume-contact {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .resume-item {
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid #764ba2;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .resume-item-title {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .resume-item-subtitle {
+            color: #666;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .resume-preview {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .resume-name {
+                font-size: 1.5em;
+            }
+
+            button {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Resume Builder</h1>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="form-section">
+            <h2>Your Information</h2>
+            <form id="resumeForm">
+                <div class="form-group">
+                    <label for="name">Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="summary">Profile Summary</label>
+                    <textarea id="summary" placeholder="Brief description about yourself..."></textarea>
+                </div>
+
+                <div class="dynamic-section">
+                    <h3>Education</h3>
+                    <div id="educationContainer"></div>
+                    <button type="button" class="btn-primary" onclick="addEducation()">+ Add Education</button>
+                </div>
+
+                <div class="dynamic-section">
+                    <h3>Skills</h3>
+                    <div class="form-group">
+                        <input type="text" id="skillInput" placeholder="Enter a skill and press Enter or click Add">
+                        <button type="button" class="btn-primary" onclick="addSkill()">+ Add Skill</button>
+                    </div>
+                    <div id="skillsContainer" style="margin-top: 15px;"></div>
+                </div>
+
+                <div class="dynamic-section">
+                    <h3>Experience</h3>
+                    <div id="experienceContainer"></div>
+                    <button type="button" class="btn-primary" onclick="addExperience()">+ Add Experience</button>
+                </div>
+
+                <button type="button" class="btn-secondary" onclick="clearForm()">Clear Form</button>
+                <button type="button" class="btn-primary" onclick="downloadPDF()">Download PDF</button>
+            </form>
+        </div>
+
+        <div class="preview-section">
+            <h2>Resume Preview</h2>
+            <div class="resume-preview" id="resumePreview">
+                <div class="resume-header">
+                    <div class="resume-name" id="previewName">Your Name</div>
+                    <div class="resume-contact" id="previewEmail"></div>
+                    <div class="resume-contact" id="previewPhone"></div>
+                </div>
+                <div id="previewSummary"></div>
+                <div id="previewEducation"></div>
+                <div id="previewSkills"></div>
+                <div id="previewExperience"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let educationCount = 0;
+        let experienceCount = 0;
+        let skills = [];
+
+        // Initialize form with event listeners
+        document.getElementById('name').addEventListener('input', updatePreview);
+        document.getElementById('email').addEventListener('input', updatePreview);
+        document.getElementById('phone').addEventListener('input', updatePreview);
+        document.getElementById('summary').addEventListener('input', updatePreview);
+
+        // Add skill on Enter key
+        document.getElementById('skillInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+
+        function addEducation() {
+            educationCount++;
+            const container = document.getElementById('educationContainer');
+            const div = document.createElement('div');
+            div.className = 'dynamic-item';
+            div.id = education-${educationCount};
+            div.innerHTML = `
+                <div class="form-group">
+                    <label>Degree/Qualification</label>
+                    <input type="text" id="edu-degree-${educationCount}" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Institution</label>
+                    <input type="text" id="edu-institution-${educationCount}" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Year</label>
+                    <input type="text" id="edu-year-${educationCount}" oninput="updatePreview()">
+                </div>
+                <button type="button" class="btn-danger" onclick="removeEducation(${educationCount})">Remove</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function removeEducation(id) {
+            document.getElementById(education-${id}).remove();
+            updatePreview();
+        }
+
+        function addSkill() {
+            const input = document.getElementById('skillInput');
+            const skill = input.value.trim();
+            if (skill) {
+                skills.push(skill);
+                input.value = '';
+                updateSkillsDisplay();
+                updatePreview();
+            }
+        }
+
+        function removeSkill(index) {
+            skills.splice(index, 1);
+            updateSkillsDisplay();
+            updatePreview();
+        }
+
+        function updateSkillsDisplay() {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = skills.map((skill, index) => `
+                <span class="skill-tag">
+                    ${skill}
+                    <button type="button" onclick="removeSkill(${index})" style="background: none; border: none; color: white; cursor: pointer; margin-left: 5px; padding: 0;">×</button>
+                </span>
+            `).join('');
+        }
+
+        function addExperience() {
+            experienceCount++;
+            const container = document.getElementById('experienceContainer');
+            const div = document.createElement('div');
+            div.className = 'dynamic-item';
+            div.id = experience-${experienceCount};
+            div.innerHTML = `
+                <div class="form-group">
+                    <label>Job Title</label>
+                    <input type="text" id="exp-title-${experienceCount}" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Company</label>
+                    <input type="text" id="exp-company-${experienceCount}" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Duration</label>
+                    <input type="text" id="exp-duration-${experienceCount}" placeholder="e.g., Jan 2020 - Dec 2022" oninput="updatePreview()">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="exp-description-${experienceCount}" oninput="updatePreview()"></textarea>
+                </div>
+                <button type="button" class="btn-danger" onclick="removeExperience(${experienceCount})">Remove</button>
+            `;
+            container.appendChild(div);
+            updatePreview();
+        }
+
+        function removeExperience(id) {
+            document.getElementById(experience-${id}).remove();
+            updatePreview();
+        }
+
+        function updatePreview() {
+            // Update basic info
+            const name = document.getElementById('name').value || 'Your Name';
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const summary = document.getElementById('summary').value;
+
+            document.getElementById('previewName').textContent = name;
+            document.getElementById('previewEmail').textContent = email;
+            document.getElementById('previewPhone').textContent = phone;
+
+            // Update summary
+            const summaryDiv = document.getElementById('previewSummary');
+            if (summary) {
+                summaryDiv.innerHTML = <h3>Profile Summary</h3><p>${summary}</p>;
+            } else {
+                summaryDiv.innerHTML = '';
+            }
+
+            // Update education
+            const educationDiv = document.getElementById('previewEducation');
+            let educationHTML = '';
+            for (let i = 1; i <= educationCount; i++) {
+                const degree = document.getElementById(edu-degree-${i});
+                const institution = document.getElementById(edu-institution-${i});
+                const year = document.getElementById(edu-year-${i});
+                
+                if (degree && degree.value) {
+                    educationHTML += `
+                        <div class="resume-item">
+                            <div class="resume-item-title">${degree.value}</div>
+                            <div class="resume-item-subtitle">${institution ? institution.value : ''} ${year ? '| ' + year.value : ''}</div>
+                        </div>
+                    `;
+                }
+            }
+            if (educationHTML) {
+                educationDiv.innerHTML = <h3>Education</h3>${educationHTML};
+            } else {
+                educationDiv.innerHTML = '';
+            }
+
+            // Update skills
+            const skillsDiv = document.getElementById('previewSkills');
+            if (skills.length > 0) {
+                skillsDiv.innerHTML = `
+                    <h3>Skills</h3>
+                    <div class="skills-container">
+                        ${skills.map(skill => <span class="skill-tag">${skill}</span>).join('')}
+                    </div>
+                `;
+            } else {
+                skillsDiv.innerHTML = '';
+            }
+
+            // Update experience
+            const experienceDiv = document.getElementById('previewExperience');
+            let experienceHTML = '';
+            for (let i = 1; i <= experienceCount; i++) {
+                const title = document.getElementById(exp-title-${i});
+                const company = document.getElementById(exp-company-${i});
+                const duration = document.getElementById(exp-duration-${i});
+                const description = document.getElementById(exp-description-${i});
+                
+                if (title && title.value) {
+                    experienceHTML += `
+                        <div class="resume-item">
+                            <div class="resume-item-title">${title.value}</div>
+                            <div class="resume-item-subtitle">${company ? company.value : ''} ${duration ? '| ' + duration.value : ''}</div>
+                            ${description && description.value ? <p style="margin-top: 8px; color: #555;">${description.value}</p> : ''}
+                        </div>
+                    `;
+                }
+            }
+            if (experienceHTML) {
+                experienceDiv.innerHTML = <h3>Experience</h3>${experienceHTML};
+            } else {
+                experienceDiv.innerHTML = '';
+            }
+
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const totalFields = 3; // name, email, phone
+            let filledFields = 0;
+
+            if (document.getElementById('name').value) filledFields++;
+            if (document.getElementById('email').value) filledFields++;
+            if (document.getElementById('phone').value) filledFields++;
+
+            const progress = (filledFields / totalFields) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function clearForm() {
+            if (confirm('Are you sure you want to clear the form?')) {
+                document.getElementById('resumeForm').reset();
+                document.getElementById('educationContainer').innerHTML = '';
+                document.getElementById('experienceContainer').innerHTML = '';
+                document.getElementById('skillsContainer').innerHTML = '';
+                educationCount = 0;
+                experienceCount = 0;
+                skills = [];
+                updatePreview();
+            }
+        }
+
+        function downloadPDF() {
+            alert('PDF download functionality requires a library like jsPDF or html2pdf.js.\n\nTo implement this:\n1. Include the library from CDN\n2. Capture the resume preview element\n3. Convert to PDF and download\n\nFor now, you can use Print (Ctrl+P) to save as PDF!');
+            window.print();
+        }
+
+        // Initialize with one education and experience field
+        addEducation();
+        addExperience();
+    </script>
+</body>
+</html>

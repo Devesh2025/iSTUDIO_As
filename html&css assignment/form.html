@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=form, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h1>REGISTRATION FORM</h1>
+   <form rel="nofollow noopener noreferrer" action="/submit_form" method="post" enctype="application/x-www-form-urlencoded" name="Signup" novalidate target="_self">
+  <Fieldset>
+    <legend>Signup</legend>
+    <label for="username">Username:</label>
+    <input type="username" name="username" id="username" autocomplete="on" required>
+    <br><br>
+     <label for="email">Email:</label>
+    <input type="email" name="email" id="email" autocomplete="on" required>
+   <br><br>
+     <label for="password">Password:</label>
+    <input type="password" name="password" id="password" autocomplete="on" required>
+   <br><br>
+     <label for="language">Select One Of The Programing Language:</label>
+    <input list="languages" name="languages" id="language" autocomplete="on" required>
+   <datalist id="languages">
+    <option value="JS"></option>
+     <option value="HTML"></option>
+      <option value="CSS"></option>
+       <option value="NODE.JS"></option>
+   </datalist>
+    <br><br>
+    <textarea name="hobbies" id="hobbies" ></textarea>
+   <br><br>
+   <label for="selectNum">Select number</label>
+   <select name="selectNum" id="selectNum">
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+    <option value="4">Four</option>
+    <option value="5">Five</option>
+   </select>
+   <br><br>
+   <label for="quantity">Select A Quantity:</label>
+   <input type="number" id="quantity" name="quantity" step="10">
+   <br><br>
+   <label for="volumeCtrl">VolumeCtrl</label>
+   <input type="range" id="volumeCtrl" name="volumeCtrl" min="10" max="100" step="1"> 
+   <br><br>
+   <label for="monthp">Select A Month And Year:</label>
+   <input type="month" id="monthp" name="monthp">
+   <br><br>
+   <label for="datep">Select A Date And :</label>
+   <input type="date" id="datep" name="datep">
+   <br><br>
+   <label for="datet">Select A Date And Time :</label>
+   <input type="datetime-local" id="datet" name="datet">
+   <br><br>
+   <label for="fileU">Select A File:</label>
+   <input type="file" id="fileU" name="fileU">
+   <br><br>
+   <input type="hidden" name="hidden" value=" This is hidden">
+   <br><br>
+   <label for="colourp">Select Your Fev Colour</label>
+   <input type="color" id="colourp" name="colourp">
+   <br><br>
+   <button type="submit">Submit</button><button type="reset">Reset</button>
+  </Fieldset>
+    
+   </form>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Cake Recipe</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="recipe-container">
+        <div class="recipe-header">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&h=400&fit=crop" alt="Chocolate Cake" class="recipe-image">
+            <h1 class="recipe-title">Decadent Chocolate Cake</h1>
+        </div>
+
+        <div class="recipe-info">
+            <div class="info-item">
+                <div class="info-label">Prep Time</div>
+                <div class="info-value">20 min</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Cook Time</div>
+                <div class="info-value">35 min</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Total Time</div>
+                <div class="info-value">55 min</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Servings</div>
+                <div class="info-value">8-10</div>
+            </div>
+        </div>
+
+        <div class="recipe-content">
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Ingredients</h2>
+                    <button class="toggle-btn" onclick="toggleSection('ingredients')">Show</button>
+                </div>
+                <div class="section-content" id="ingredients">
+                    <ul class="ingredients-list">
+                        <li class="ingredient-item">2 cups all-purpose flour</li>
+                        <li class="ingredient-item">2 cups granulated sugar</li>
+                        <li class="ingredient-item">3/4 cup unsweetened cocoa powder</li>
+                        <li class="ingredient-item">2 teaspoons baking soda</li>
+                        <li class="ingredient-item">1 teaspoon baking powder</li>
+                        <li class="ingredient-item">1 teaspoon salt</li>
+                        <li class="ingredient-item">2 large eggs</li>
+                        <li class="ingredient-item">1 cup buttermilk</li>
+                        <li class="ingredient-item">1 cup strong black coffee (cooled)</li>
+                        <li class="ingredient-item">1/2 cup vegetable oil</li>
+                        <li class="ingredient-item">2 teaspoons vanilla extract</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Instructions</h2>
+                    <button class="toggle-btn" onclick="toggleSection('steps')">Show</button>
+                </div>
+                <div class="section-content" id="steps">
+                    <ul class="steps-list">
+                        <li class="step-item">Preheat your oven to 350°F (175°C). Grease and flour two 9-inch round cake pans.</li>
+                        <li class="step-item">In a large bowl, whisk together flour, sugar, cocoa powder, baking soda, baking powder, and salt.</li>
+                        <li class="step-item">Add eggs, buttermilk, coffee, oil, and vanilla extract to the dry ingredients.</li>
+                        <li class="step-item">Beat on medium speed for about 2 minutes until the batter is smooth and well combined.</li>
+                        <li class="step-item">Pour the batter evenly into the prepared cake pans.</li>
+                        <li class="step-item">Bake for 30-35 minutes, or until a toothpick inserted in the center comes out clean.</li>
+                        <li class="step-item">Remove from oven and let cool in pans for 10 minutes.</li>
+                        <li class="step-item">Turn out cakes onto wire racks and cool completely before frosting.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Cooking Progress</span>
+                    <span id="progress-text">0/8 Steps</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="timer-display" id="timer">
+                <div>Time Remaining</div>
+                <div id="timer-value">55:00</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="start-btn" onclick="startCooking()">Start Cooking</button>
+                <button class="btn btn-secondary" id="next-btn" onclick="nextStep()" disabled>Next Step</button>
+                <button class="btn btn-secondary" onclick="window.print()">Print Recipe</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
